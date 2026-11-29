@@ -358,7 +358,6 @@ La localisation est simulée dans cette version ; l'ajout d'un vrai service GPS 
 
 ## Documentation
 
-- Cahier des charges : `Cahier des charges – Système d’alerte d’urgence vers la police.pdf`
 - Référence Flutter : <https://docs.flutter.dev/>
 - Dépôt GitHub : <https://github.com/Kanel0/urgency>
 
