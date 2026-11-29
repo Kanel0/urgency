@@ -275,6 +275,31 @@ flutter build web --release
 
 ---
 
+## Site web de téléchargement
+
+Un site vitrine statique est disponible dans le dossier `website/`. Il présente l'application et permet de télécharger l'APK depuis les **GitHub Releases**.
+
+- Site : <https://kanel0.github.io/urgency/> (une fois GitHub Pages activé)
+- Fichier direct : <https://github.com/Kanel0/urgency/releases/latest/download/signal.apk>
+- Toutes les versions : <https://github.com/Kanel0/urgency/releases>
+
+### Aperçu local
+
+```bash
+cd website
+python3 -m http.server 8080
+# puis ouvrir http://localhost:8080
+```
+
+### Déploiement
+
+- Le workflow `.github/workflows/deploy-pages.yml` publie le dossier `website/` sur **GitHub Pages** à chaque modification.
+- Le workflow `.github/workflows/release-apk.yml` construit l'APK et crée une **release GitHub** (asset `signal.apk`) lors du push d'un tag `v*`.
+
+> Activation unique : dans **Settings → Pages**, choisir la source **GitHub Actions**.
+
+---
+
 ## Tests et qualité
 
 ```bash

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIGNAL — Votre signal d'urgence vers la police</title>
+    <meta
+      name="description"
+      content="SIGNAL est une application mobile d'alerte d'urgence vers la police. Un geste, un SMS avec votre position GPS, même sans internet."
+    />
+    <meta name="theme-color" content="#0E1613" />
+    <meta property="og:title" content="SIGNAL — Votre signal d'urgence vers la police" />
+    <meta
+      property="og:description"
+      content="Alertez la police en un geste, même hors ligne. Position GPS, SMS vers le 117, mode discret."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#telecharger">Aller au téléchargement</a>
+
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="SIGNAL, retour en haut">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M12 3a9 9 0 0 1 9 9" />
+              <path d="M12 7a5 5 0 0 1 5 5" />
+              <circle cx="12" cy="16" r="1.6" fill="currentColor" stroke="none" />
+              <path d="M12 3a9 9 0 0 0-9 9" opacity=".35" />
+              <path d="M12 7a5 5 0 0 0-5 5" opacity=".35" />
+            </svg>
+          </span>
+          <span class="brand-name">SIGNAL</span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="sr-only">Ouvrir le menu</span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
+          <a href="#fonctionnalites">Fonctionnalités</a>
+          <a href="#fonctionnement">Comment ça marche</a>
+          <a href="#confidentialite">Confidentialité</a>
+          <a class="nav-cta" href="#telecharger">Télécharger</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy reveal">
+            <span class="pill">
+              <span class="pill-dot" aria-hidden="true"></span>
+              Prototype · Fonctionne hors ligne
+            </span>
+            <h1>Un geste.<br />La police est prévenue.</h1>
+            <p class="hero-lead">
+              Appuyez pour envoyer votre position et votre identité à la police par SMS,
+              même sans internet. SIGNAL est pensé pour les situations où téléphoner
+              est impossible.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#telecharger">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 21h14" />
+                </svg>
+                Télécharger l'APK
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/Kanel0/urgency" target="_blank" rel="noopener">
+                Voir le code source
+              </a>
+            </div>
+            <p class="hero-meta">
+              Android · Gratuit · Open source
+            </p>
+          </div>
+
+          <div class="hero-visual reveal" aria-hidden="true">
+            <div class="phone">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="app-top">
+                  <span class="app-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                      <path d="M12 3a9 9 0 0 1 9 9" />
+                      <path d="M12 7a5 5 0 0 1 5 5" />
+                      <circle cx="12" cy="16" r="1.6" fill="currentColor" stroke="none" />
+                    </svg>
+                  </span>
+                  <span class="app-name">SIGNAL</span>
+                  <span class="app-badge">Démo</span>
+                </div>
+                <p class="app-kicker">En cas de danger</p>
+                <div class="alert-ring">
+                  <div class="alert-ring-pulse"></div>
+                  <div class="alert-button">ALERTE</div>
+                </div>
+                <p class="app-hint">Appuyez pour alerter la police</p>
+                <div class="app-status">
+                  <span><i class="dot dot-green"></i>GPS prêt</span>
+                  <span><i class="dot dot-green"></i>Réseau OK</span>
+                </div>
+                <div class="app-types">
+                  <span class="type-chip active">Agression</span>
+                  <span class="type-chip">Cambriolage</span>
+                  <span class="type-chip">Accident</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Points clés">
+        <div class="container trust-grid">
+          <div class="trust-item reveal">
+            <strong>Hors ligne</strong>
+            <span>Envoi automatique au retour du réseau</span>
+          </div>
+          <div class="trust-item reveal">
+            <strong>117</strong>
+            <span>Numéro court de la police</span>
+          </div>
+          <div class="trust-item reveal">
+            <strong>FR / MG</strong>
+            <span>Français et malgache</span>
+          </div>
+          <div class="trust-item reveal">
+            <strong>Local</strong>
+            <span>Vos données restent sur l'appareil</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="fonctionnalites">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">Fonctionnalités</span>
+            <h2>Conçu pour l'urgence réelle</h2>
+            <p>
+              Chaque écran est pensé pour aller vite, rester lisible et fonctionner
+              dans les conditions les plus difficiles.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card reveal">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4" /><path d="m6.3 5.3 2.8 2.8" /><path d="M2 12h4" /><path d="m18.9 5.3-2.8 2.8" /><path d="M18 12h4" /><circle cx="12" cy="15" r="5" /></svg>
+              </span>
+              <h3>Alerte en un geste</h3>
+              <p>Un appui simple lance un compte à rebours de 5 secondes. Un appui long envoie immédiatement.</p>
+            </article>
+
+            <article class="feature-card reveal">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a7 7 0 0 1 14 0" /><path d="M2 9.5a11 11 0 0 1 20 0" opacity=".4" /><circle cx="12" cy="16" r="2" /><path d="M12 18v3" /></svg>
+              </span>
+              <h3>Hors ligne</h3>
+              <p>Le SMS est mis en file d'attente et part automatiquement dès que le réseau mobile revient.</p>
+            </article>
+
+            <article class="feature-card reveal">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+              </span>
+              <h3>Position GPS</h3>
+              <p>Vos coordonnées sont transmises avec une précision affichée et actualisables à tout moment.</p>
+            </article>
+
+            <article class="feature-card reveal">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16" /><path d="m7 15 4-4 3 3 5-6" /></svg>
+              </span>
+              <h3>Suivi en direct</h3>
+              <p>Statuts, accusé de réception, patrouille et fil des messages : vous savez ce qui se passe.</p>
+            </article>
+
+            <article class="feature-card reveal">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 9 9" opacity=".5" /><path d="M12 7a5 5 0 0 1 5 5" opacity=".7" /><path d="M4 20 20 4" /></svg>
+              </span>
+              <h3>Mode discret</h3>
+              <p>Appui long, sans compte à rebours ni son, pour alerter sans attirer l'attention.</p>
+            </article>
+
+            <article class="feature-card reveal">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10 20 7v10l-5-3" /><rect x="3" y="6" width="12" height="12" rx="2.5" /></svg>
+              </span>
+              <h3>Preuves discrètes</h3>
+              <p>Capture audio ou vidéo via un écran déguisé en calculatrice, arrêt protégé par code PIN.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="fonctionnement">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">Comment ça marche</span>
+            <h2>Trois étapes, aucune connexion requise</h2>
+          </div>
+
+          <div class="steps">
+            <div class="step reveal">
+              <span class="step-number">01</span>
+              <h3>Choisissez le danger</h3>
+              <p>Agression, cambriolage, violence conjugale, accident ou autre. Chaque type a sa priorité.</p>
+            </div>
+            <div class="step reveal">
+              <span class="step-number">02</span>
+              <h3>Déclenchez l'alerte</h3>
+              <p>Appui simple avec compte à rebours, ou appui long pour un envoi immédiat en mode discret.</p>
+            </div>
+            <div class="step reveal">
+              <span class="step-number">03</span>
+              <h3>La police est prévenue</h3>
+              <p>Un SMS compact avec votre position et votre identifiant part vers le 117, puis le suivi s'affiche.</p>
+            </div>
+          </div>
+
+          <div class="sms-card reveal">
+            <div class="sms-head">
+              <span class="sms-dot" aria-hidden="true"></span>
+              Exemple de SMS envoyé
+            </div>
+            <code>SIGNAL|A2417|AGR|-18.8792,47.5079|14:05|EM-4567</code>
+            <p>Moins de 160 caractères, un seul message, même sur un réseau faible.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="confidentialite">
+        <div class="container split">
+          <div class="split-copy reveal">
+            <span class="eyebrow">Confidentialité</span>
+            <h2>Vos données restent sur votre téléphone</h2>
+            <p>
+              SIGNAL ne dépend d'aucun serveur. Le profil, les alertes et les preuves
+              sont stockés localement dans l'espace privé de l'application.
+            </p>
+            <ul class="check-list">
+              <li>Aucun compte en ligne requis</li>
+              <li>Alertes et preuves stockées localement</li>
+              <li>Annulation d'une fausse alerte protégée par PIN</li>
+              <li>Code source ouvert et auditable</li>
+            </ul>
+          </div>
+          <div class="split-panel reveal" aria-hidden="true">
+            <div class="panel-row"><span>Profil</span><span class="panel-value">Local</span></div>
+            <div class="panel-row"><span>Alertes</span><span class="panel-value">Local</span></div>
+            <div class="panel-row"><span>Preuves</span><span class="panel-value">Local</span></div>
+            <div class="panel-row"><span>Serveur</span><span class="panel-value panel-off">Aucun</span></div>
+            <div class="panel-lock">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+              Chiffré par le système d'exploitation
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section download" id="telecharger">
+        <div class="container download-inner reveal">
+          <div class="download-copy">
+            <span class="eyebrow">Téléchargement</span>
+            <h2>Installez SIGNAL maintenant</h2>
+            <p>
+              Application Android au format APK. Autorisez l'installation depuis votre
+              navigateur si Android vous le demande.
+            </p>
+            <div class="download-actions">
+              <a
+                class="btn btn-primary btn-lg"
+                id="apk-download"
+                href="https://github.com/Kanel0/urgency/releases/latest/download/signal.apk"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 21h14" />
+                </svg>
+                Télécharger l'APK
+              </a>
+              <a
+                class="btn btn-ghost"
+                href="https://github.com/Kanel0/urgency/releases"
+                target="_blank"
+                rel="noopener"
+              >
+                Toutes les versions
+              </a>
+            </div>
+            <p class="download-note">
+              Vous ne trouvez pas le fichier ? Consultez les
+              <a href="https://github.com/Kanel0/urgency/releases" target="_blank" rel="noopener">versions publiées sur GitHub</a>.
+            </p>
+          </div>
+
+          <ol class="install-steps">
+            <li><span>1</span> Téléchargez le fichier <strong>signal.apk</strong>.</li>
+            <li><span>2</span> Ouvrez le fichier depuis vos notifications ou vos téléchargements.</li>
+            <li><span>3</span> Autorisez l'installation depuis cette source si demandé.</li>
+            <li><span>4</span> Lancez SIGNAL et créez votre profil.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section faq">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">Questions fréquentes</span>
+            <h2>Bon à savoir</h2>
+          </div>
+          <div class="faq-list">
+            <details class="reveal">
+              <summary>L'application fonctionne-t-elle sans internet ?</summary>
+              <p>Oui. L'alerte part par SMS. Si le réseau mobile est indisponible, elle est mise en attente et envoyée automatiquement dès son retour.</p>
+            </details>
+            <details class="reveal">
+              <summary>Est-ce que c'est un vrai prototype utilisable ?</summary>
+              <p>C'est un prototype de démonstration : la position GPS et l'envoi du SMS sont simulés. L'interface et les parcours sont complets.</p>
+            </details>
+            <details class="reveal">
+              <summary>Sur quels appareils puis-je l'installer ?</summary>
+              <p>Sur Android. Le fichier fourni est un APK à installer manuellement, en dehors du Play Store.</p>
+            </details>
+            <details class="reveal">
+              <summary>Où sont stockées mes données ?</summary>
+              <p>Uniquement sur votre appareil, dans l'espace privé de l'application. Aucun serveur n'est utilisé.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-name">SIGNAL</span>
+          <p>Votre signal d'urgence vers la police.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/Kanel0/urgency" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Kanel0/urgency/releases" target="_blank" rel="noopener">Versions</a>
+          <a href="#top">Haut de page</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© <span id="year">2026</span> SIGNAL · Prototype</span>
+        <span>Fait avec Flutter</span>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
