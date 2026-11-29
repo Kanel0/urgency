@@ -379,6 +379,26 @@ class SettingsScreen extends StatelessWidget {
     await state.addContact(contact);
   }
 
+  Future<void> _preparePermissions(
+    BuildContext context,
+    L10n l10n,
+  ) async {
+    final state = context.read<AppState>();
+    final service = EvidenceService();
+    final granted = await service.preparePermissions(
+      video: state.evidenceMode == EvidenceMode.video,
+    );
+    await service.dispose();
+    if (!context.mounted) return;
+    showAppSnackBar(
+      context,
+      l10n.t(
+        granted ? 'evidence_permissions_ok' : 'evidence_permissions_failed',
+      ),
+      error: !granted,
+    );
+  }
+
   Future<void> _changePin(
     BuildContext context,
     AppState state,
@@ -754,6 +774,146 @@ class _Card extends StatelessWidget {
         border: Border.all(color: AppColors.ligne),
       ),
       child: child,
+    );
+  }
+}
+
+class _EvidenceModeSelector extends StatelessWidget {
+  const _EvidenceModeSelector({
+    required this.mode,
+    required this.l10n,
+    required this.onChanged,
+  });
+
+  final EvidenceMode mode;
+  final L10n l10n;
+  final ValueChanged<EvidenceMode> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        for (final option in EvidenceMode.values) ...[
+          if (option != EvidenceMode.values.first) const SizedBox(width: 8),
+          Expanded(
+            child: _ModeOption(
+              mode: option,
+              label: l10n.t(option.labelKey),
+              selected: option == mode,
+              onTap: () => onChanged(option),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _ModeOption extends StatelessWidget {
+  const _ModeOption({
+    required this.mode,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final EvidenceMode mode;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final video = mode == EvidenceMode.video;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: GestureDetector(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          curve: Curves.easeOutCubic,
+          constraints: const BoxConstraints(minHeight: 44),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+          decoration: BoxDecoration(
+            color: selected ? AppColors.accent : AppColors.surface2,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: selected ? AppColors.accent : AppColors.ligne,
+            ),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                video ? Icons.videocam_outlined : Icons.mic_none_rounded,
+                size: 17,
+                color: selected ? AppColors.encre : AppColors.texte2,
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.body(
+                    13,
+                    weight: FontWeight.w600,
+                    color: selected ? AppColors.encre : AppColors.texte2,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LinkRow extends StatelessWidget {
+  const _LinkRow({
+    required this.icon,
+    required this.title,
+    required this.trailing,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String trailing;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        child: Row(
+          children: [
+            Icon(icon, size: 18, color: AppColors.texte2),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                title,
+                style: AppTypography.body(14, weight: FontWeight.w600),
+              ),
+            ),
+            Text(
+              trailing,
+              style: AppTypography.mono(12, color: AppColors.texte3),
+            ),
+            const SizedBox(width: 6),
+            const Icon(
+              Icons.chevron_right_rounded,
+              size: 18,
+              color: AppColors.texte3,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

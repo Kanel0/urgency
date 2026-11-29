@@ -23,9 +23,9 @@ class DisguisedScreen extends StatefulWidget {
 
 class _DisguisedScreenState extends State<DisguisedScreen> {
   static const Color _background = Color(0xFF0B0B0C);
-  static const Color _digit = Color(0xFF2C2C2E);
-  static const Color _function = Color(0xFFA5A5A5);
-  static const Color _operator = Color(0xFFFF9F0A);
+  static const Color _digitColor = Color(0xFF2C2C2E);
+  static const Color _functionColor = Color(0xFFA5A5A5);
+  static const Color _operatorColor = Color(0xFFFF9F0A);
 
   final EvidenceService _service = EvidenceService();
 
@@ -219,35 +219,40 @@ class _DisguisedScreenState extends State<DisguisedScreen> {
                   child: Column(
                     children: [
                       _row([
-                        _button('C', _function, Colors.black, onTap: _clear),
-                        _button('±', _function, Colors.black, onTap: _toggleSign),
-                        _button('%', _function, Colors.black, onTap: _percent),
-                        _button('÷', _operator, Colors.white, onTap: () => _operator('÷')),
+                        _button('C', _functionColor, Colors.black, onTap: _clear),
+                        _button('±', _functionColor, Colors.black, onTap: _toggleSign),
+                        _button('%', _functionColor, Colors.black, onTap: _percent),
+                        _button('÷', _operatorColor, Colors.white, onTap: () => _operator('÷')),
                       ]),
                       _row([
                         _digitButton('7'),
                         _digitButton('8'),
                         _digitButton('9'),
-                        _button('×', _operator, Colors.white, onTap: () => _operator('×')),
+                        _button('×', _operatorColor, Colors.white, onTap: () => _operator('×')),
                       ]),
                       _row([
                         _digitButton('4'),
                         _digitButton('5'),
                         _digitButton('6'),
-                        _button('−', _operator, Colors.white, onTap: () => _operator('−')),
+                        _button('−', _operatorColor, Colors.white, onTap: () => _operator('−')),
                       ]),
                       _row([
                         _digitButton('1'),
                         _digitButton('2'),
                         _digitButton('3'),
-                        _button('+', _operator, Colors.white, onTap: () => _operator('+')),
+                        _button('+', _operatorColor, Colors.white, onTap: () => _operator('+')),
                       ]),
                       _row([
                         _digitButton('0', flex: 2),
-                        _digitButton('.'),
+                        _button(
+                          '.',
+                          _digitColor,
+                          Colors.white,
+                          onTap: _dot,
+                        ),
                         _button(
                           '=',
-                          _operator,
+                          _operatorColor,
                           Colors.white,
                           onTap: _equals,
                           onLongPress: _requestStop,
@@ -271,7 +276,7 @@ class _DisguisedScreenState extends State<DisguisedScreen> {
   Widget _digitButton(String digit, {int flex = 1}) {
     return _button(
       digit,
-      _digit,
+      _digitColor,
       Colors.white,
       onTap: () => _digit(digit),
       flex: flex,

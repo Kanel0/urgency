@@ -18,7 +18,7 @@ Future<String> buildEvidencePath(String extension) async {
 Future<int> evidenceFileSize(String path) async {
   try {
     final file = File(path);
-    if (await file.exists()) return file.length();
+    if (await file.exists()) return await file.length();
   } catch (_) {}
   return 0;
 }
